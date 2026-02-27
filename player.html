@@ -1,17 +1,26 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-* { margin:0; padding:0; overflow:hidden }
-html, body { width:100%; height:100%; background:#000 }
-iframe { width:100%; height:100%; border:0 }
+* { margin:0; padding:0; box-sizing:border-box }
+html { width:100%; height:100%; overflow:hidden }
+body { width:100%; height:100%; overflow:hidden; background:#000 }
+iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0 }
 </style>
 </head>
 <body>
 <script>
-var id = new URLSearchParams(window.location.search).get('v');
-document.write('<iframe src="https://www.youtube-nocookie.com/embed/'+id+
-'?autoplay=1&controls=1&rel=0&playsinline=1" allow="autoplay; encrypted-media"></iframe>');
+var params = new URLSearchParams(window.location.search);
+var id = params.get('v');
+var mute = params.get('m') === '0' ? 1 : 0;
+var src = 'https://www.youtube-nocookie.com/embed/' + id +
+  '?autoplay=1&mute=' + mute + '&controls=1&rel=0&playsinline=1&enablejsapi=0';
+var f = document.createElement('iframe');
+f.src = src;
+f.allow = 'autoplay; encrypted-media';
+f.allowFullscreen = true;
+document.body.appendChild(f);
 </script>
 </body>
 </html>
